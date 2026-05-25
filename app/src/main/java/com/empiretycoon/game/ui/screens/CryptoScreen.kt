@@ -325,7 +325,7 @@ private fun HireMinersDialog(
                 TextButton(
                     enabled = maxAfford > 0,
                     onClick = onConfirmAll
-                ) { Text("💸 GASTAR TODO ($maxAfford)", color = Gold, fontWeight = FontWeight.Bold) }
+                ) { Text("💸 GASTAR MÁXIMO ($maxAfford)", color = Gold, fontWeight = FontWeight.Bold) }
             }
         },
         dismissButton = {

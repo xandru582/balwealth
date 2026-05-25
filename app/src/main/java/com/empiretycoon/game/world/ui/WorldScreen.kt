@@ -314,7 +314,7 @@ fun WorldScreen(state: GameState, vm: GameViewModel, onNavigateTo: (String) -> U
             // === CAPA 8: VIGNETTE cinemático ===
             with(com.empiretycoon.game.world.render.PostFx) { drawVignette(strength = 0.50f) }
 
-            // === CAPA 9: ETIQUETAS DE LUGARES (encima de TODO para legibilidad) ===
+            // === CAPA 9: ETIQUETAS DE LUGARES (encima de todo para legibilidad) ===
             // Dibujadas al final para que no las afecten luces/atmósfera/clima.
             drawPlaceLabels(
                 originTileX = originTileX,

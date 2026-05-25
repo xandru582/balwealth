@@ -191,7 +191,7 @@ private fun StockRow(s: Stock, state: GameState, vm: GameViewModel) {
                 enabled = shares >= 1,
                 colors = ButtonDefaults.buttonColors(containerColor = Ruby, contentColor = Paper),
                 contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp)
-            ) { Text("Vender TODO ($shares)", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
+            ) { Text("VENDER MAX ($shares)", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
         }
 
         if (showCustom) {

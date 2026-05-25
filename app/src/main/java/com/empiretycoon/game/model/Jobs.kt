@@ -379,7 +379,7 @@ data class JobsState(
     val accepted: Boolean = false,
     /** Mapa por jobId.name. */
     val progress: Map<String, JobProgress> = emptyMap(),
-    /** Total de turnos trabajados en TODOS los oficios. */
+    /** Total de turnos trabajados en todos los oficios. */
     val totalShifts: Int = 0,
     /** Total lifetime de cash ganado por trabajar. */
     val totalEarned: Double = 0.0,
