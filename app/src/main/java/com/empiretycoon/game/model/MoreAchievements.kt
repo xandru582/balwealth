@@ -72,7 +72,7 @@ object MoreAchievements {
             AchievementCategory.CHARACTER, threshold = 100, rewardXp = 1_500),
         Achievement("ach_dex_100", "Veloz", "Destreza 100", "⚡",
             AchievementCategory.CHARACTER, threshold = 100, rewardXp = 1_500),
-        Achievement("ach_polymath", "Polímata", "TODOS los stats a 50", "🌟",
+        Achievement("ach_polymath", "Polímata", "Todos los stats a 50", "🌟",
             AchievementCategory.CHARACTER, threshold = 250, rewardXp = 5_000),
 
         // ----- MARKET -----
@@ -170,7 +170,7 @@ object MoreAchievements {
         // ----- RIVALES -----
         Achievement("ach_first_rival", "Primera victoria", "Derrota a tu primer rival", "⚔️",
             AchievementCategory.MILESTONE, threshold = 1, rewardXp = 500),
-        Achievement("ach_all_rivals", "Imbatible", "Derrota a TODOS los rivales", "👑",
+        Achievement("ach_all_rivals", "Imbatible", "Derrota a todos los rivales", "👑",
             AchievementCategory.MILESTONE, threshold = 8, rewardXp = 10_000),
 
         // ----- TUTORIAL -----
