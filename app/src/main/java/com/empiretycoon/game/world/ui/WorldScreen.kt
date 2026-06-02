@@ -233,12 +233,12 @@ fun WorldScreen(state: GameState, vm: GameViewModel, onNavigateTo: (String) -> U
                         if (prop.x < originTileX - 2 || prop.x > originTileX + viewW + 2) continue
                         if (prop.y < originTileY - 2 || prop.y > originTileY + viewH + 2) continue
                         val (sx, sy) = ((prop.x - originTileX) * tileSize) to ((prop.y - originTileY) * tileSize)
-                        lights += com.empiretycoon.game.world.render.PointLight(
+                        lights.add(com.empiretycoon.game.world.render.PointLight(
                             x = sx, y = sy - tileSize * 0.25f,
                             radius = tileSize * 2.2f,
                             color = Color(0xFFFFEB80),
                             intensity = 0.8f
-                        )
+                        ))
                     }
                 }
                 // Faros del coche del jugador (cono frontal aprox)
@@ -250,12 +250,12 @@ fun WorldScreen(state: GameState, vm: GameViewModel, onNavigateTo: (String) -> U
                         com.empiretycoon.game.world.Facing.LEFT -> -tileSize * 1.5f to 0f
                         com.empiretycoon.game.world.Facing.RIGHT -> tileSize * 1.5f to 0f
                     }
-                    lights += com.empiretycoon.game.world.render.PointLight(
+                    lights.add(com.empiretycoon.game.world.render.PointLight(
                         x = cx + dx, y = cy + dy,
                         radius = tileSize * 3.5f,
                         color = Color(0xFFFFFFFF),
                         intensity = 0.85f
-                    )
+                    ))
                 }
                 // FIX P1: el primer pase de luces quedaba sepultado por el
                 // velo Multiply de abajo. Ahora solo dibujamos el velo PRIMERO
