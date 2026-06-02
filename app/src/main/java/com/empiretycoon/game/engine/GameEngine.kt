@@ -147,18 +147,19 @@ object GameEngine {
         // FIX P1: throttle de generación de noticias económicas. Antes corría
         // CADA tick (60×/min) generando objetos descartados; ahora solo cada
         // 30s in-game, suficiente para "1-3 noticias/día" sin quemar CPU.
-        if (nextTick % 30L == 0L)
-        EconomicEngine.generateNewsTick(s2.economy, rng, nextTick, s2.day)?.let { item ->
-            val (m2, applied) = EconomicEngine.applyNewsToMarket(s2.market, item)
-            var newsFeed = s2.news.copy(
-                items = (s2.news.items + applied).takeLast(60),
-                unreadCount = s2.news.unreadCount + 1
-            )
-            var notifs = s2.notifications
-            if (EconomicEngine.shouldNotify(applied)) {
-                notifs = (notifs + EconomicEngine.toGameNotification(applied)).takeLast(40)
+        if (nextTick % 30L == 0L) {
+            EconomicEngine.generateNewsTick(s2.economy, rng, nextTick, s2.day)?.let { item ->
+                val (m2, applied) = EconomicEngine.applyNewsToMarket(s2.market, item)
+                var newsFeed = s2.news.copy(
+                    items = (s2.news.items + applied).takeLast(60),
+                    unreadCount = s2.news.unreadCount + 1
+                )
+                var notifs = s2.notifications
+                if (EconomicEngine.shouldNotify(applied)) {
+                    notifs = (notifs + EconomicEngine.toGameNotification(applied)).takeLast(40)
+                }
+                s2 = s2.copy(market = m2, news = newsFeed, notifications = notifs)
             }
-            s2 = s2.copy(market = m2, news = newsFeed, notifications = notifs)
         }
 
         // 9) Contratos: auto-deliver cada 60s + refresh diario
